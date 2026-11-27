@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chúc Mừng Sinh Nhật Bé Thanh Thanh 💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts hỗ trợ tiếng Việt mượt mà -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pink-glow: #ff4d8d;
+            --pink-soft: #ff85b3;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(ellipse at bottom, #2b102f 0%, #16081a 55%, #09030c 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Canvas tuyết rơi phủ toàn màn hình */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Hiệu ứng trái tim lớn nhấp nháy & đập nhịp */
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 15px rgba(255, 77, 141, 0.7)) drop-shadow(0 0 35px rgba(255, 20, 100, 0.5));
+            }
+            15% {
+                transform: scale(1.16);
+                filter: drop-shadow(0 0 25px rgba(255, 105, 160, 0.95)) drop-shadow(0 0 55px rgba(255, 40, 120, 0.8));
+            }
+            30% {
+                transform: scale(1.04);
+            }
+            45% {
+                transform: scale(1.22);
+                filter: drop-shadow(0 0 30px rgba(255, 130, 180, 1)) drop-shadow(0 0 65px rgba(255, 50, 130, 0.9));
+            }
+            70% {
+                transform: scale(1);
+            }
+        }
+
+        .beating-heart {
+            animation: heartbeat 1.6s infinite ease-in-out;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .beating-heart:active {
+            transform: scale(0.92);
+        }
+
+        /* Hiệu ứng vòng sáng lan tỏa quanh trái tim */
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.75;
+            }
+            100% {
+                transform: scale(1.85);
+                opacity: 0;
+            }
+        }
+
+        .heart-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 107, 157, 0.6);
+            animation: pulseRing 2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+            pointer-events: none;
+        }
+
+        /* Thẻ kính mờ lãng mạn */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 182, 213, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 25px rgba(255, 105, 180, 0.1);
+        }
+
+        /* Hiệu ứng chữ giữa ảnh nổi bật rõ nét */
+        .photo-center-badge {
+            background: rgba(20, 8, 24, 0.58);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 192, 219, 0.65);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Hiệu ứng tim bay khi click */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.6) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-140px) scale(1.3) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-mini-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: floatUp 1.4s ease-out forwards;
+        }
+
+        /* Tùy chỉnh thanh cuộn cho danh sách ảnh */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 105, 160, 0.45);
+            border-radius: 9999px;
+        }
+
+        /* Hiệu ứng chuyển ảnh mượt */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-photo {
+            animation: fadeInScale 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- Canvas hiệu ứng tuyết rơi & tim lấp lánh -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- Nút bật/tắt nhạc hộp nhạc sinh nhật góc trên bên phải -->
+    <button id="musicBtn" onclick="toggleMusic()" title="Bật/Tắt nhạc sinh nhật"
+        class="fixed top-4 right-4 z-40 flex items-center gap-2 px-3.5 py-2 rounded-full glass-card text-pink-200 hover:text-white hover:bg-pink-500/25 transition-all text-xs sm:text-sm font-semibold shadow-lg">
+        <span id="musicIcon" class="text-base">🎵</span>
+        <span id="musicText">Bật nhạc</span>
+    </button>
+
+    <!-- Nội dung chính -->
+    <main class="relative z-10 w-full max-w-2xl mx-auto my-auto flex flex-col items-center text-center py-6">
+        
+        <!-- Khu vực Trái Tim Nhấp Nháy Tương Tác -->
+        <div class="relative flex flex-col items-center justify-center mb-6">
+            <div class="relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center">
+                <div class="heart-ring"></div>
+                <div class="heart-ring" style="animation-delay: 1s;"></div>
+                
+                <!-- Nút Trái Tim Lớn -->
+                <button id="mainHeartBtn" onclick="openMemories(event)" aria-label="Xem kỉ niệm của tụi mình"
+                    class="beating-heart relative z-10 focus:outline-none p-2">
+                    <svg class="w-24 h-24 sm:w-28 sm:h-28 text-pink-500 fill-current" viewBox="0 0 24 24">
+                        <defs>
+                            <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff7eb3" />
+                                <stop offset="50%" stop-color="#ff2a7a" />
+                                <stop offset="100%" stop-color="#d60055" />
+                            </linearGradient>
+                        </defs>
+                        <path fill="url(#heartGrad)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="absolute inset-0 flex items-center justify-center text-white font-bold text-xs sm:text-sm tracking-wide pointer-events-none pb-1 drop-shadow">
+                        Chạm nè
+                    </span>
+                </button>
+            </div>
+
+            <!-- Gợi ý bấm vào trái tim -->
+            <button onclick="openMemories(event)" 
+                class="mt-2 px-4 py-1.5 rounded-full bg-pink-500/20 border border-pink-400/40 text-pink-200 text-xs sm:text-sm font-semibold animate-bounce hover:bg-pink-500/35 transition cursor-pointer">
+                ✨ Bấm vào trái tim để mở kỉ niệm của tụi mình nha 💖
+            </button>
+        </div>
+
+        <!-- Thiệp Chúc Mừng Sinh Nhật -->
+        <section class="glass-card rounded-3xl p-6 sm:p-9 w-full transition-all duration-500">
+            <!-- Tiêu đề -->
+            <h1 class="font-script text-3xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-rose-300 font-bold mb-5 leading-tight drop-shadow">
+                Chúc mừng sinh nhật bé Thanh Thanh
+            </h1>
+
+            <!-- Đường kẻ trang trí -->
+            <div class="flex items-center justify-center gap-3 mb-5 opacity-80">
+                <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-transparent to-pink-400"></span>
+                <span class="text-pink-300 text-sm">🎂 ✨ 🎈</span>
+                <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-l from-transparent to-pink-400"></span>
+            </div>
+
+            <!-- Nội dung lời chúc giữ nguyên vẹn từng chữ -->
+            <div class="text-pink-50/95 text-base sm:text-lg leading-relaxed sm:leading-loose font-medium text-justify sm:text-center space-y-4">
+                <p>
+                    Anh hong có bíc nói gì nhìu, nhưng hôm ni là sinh nhật bé iu, anh chúc bé ngày càng xinh đẹp, học giỏiii hơn, và hơn thế nữa là đồng hành cùng anh thật lâuuuu. Anh cảm ơn em vì đã đến và ở cạnh anh, cùng anh đi ăn, đi chơi, làm diều, cùng ngủ, cùng vui cùng bùn. Mong em bé sang tuổi mới, vui tưới hơn và bước tiếp cùng anh trên đoạn đường tiếp theooooo. Iuuuu bé Bành Minh Thuiii💖💖💖.
+                </p>
+            </div>
+
+            <!-- Nút phụ mở album ảnh ở cuối thiệp -->
+            <div class="mt-7 pt-5 border-t border-pink-300/15 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="openMemories(event)"
+                    class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white font-bold text-sm sm:text-base shadow-lg shadow-pink-500/30 transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <span>📸 Xem 6 kỉ niệm của tụi mình</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL BỘ SƯU TẬP KỈ NIỆM KHI BẤM VÀO TRÁI TIM -->
+    <div id="memoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md transition-opacity duration-300">
+        <div class="relative w-full max-w-lg glass-card rounded-3xl overflow-hidden flex flex-col max-h-[92vh] border border-pink-400/35 shadow-2xl">
+            
+            <!-- Header Modal -->
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-white/5">
+                <div class="flex items-center gap-2">
+                    <span class="text-pink-400 animate-pulse text-lg">💖</span>
+                    <span class="font-bold text-pink-100 text-sm sm:text-base">Kỉ niệm của tụi mình (<span id="photoCounter">1/6</span>)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="viewModeBtn" onclick="toggleGridView()" 
+                        class="px-3 py-1 rounded-full bg-white/10 hover:bg-pink-500/30 text-pink-200 text-xs font-semibold transition">
+                        Xem tất cả
+                    </button>
+                    <button onclick="closeMemories()" aria-label="Đóng"
+                        class="w-8 h-8 rounded-full bg-white/10 hover:bg-rose-500/80 text-white flex items-center justify-center transition font-bold">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chế độ xem từng ảnh (Slideshow chính) -->
+            <div id="singlePhotoView" class="p-4 sm:p-6 flex flex-col items-center overflow-y-auto">
+                <!-- Khung chứa ảnh + chữ ở giữa ảnh -->
+                <div id="photoWrapper" class="relative w-full aspect-[4/4] sm:aspect-[4/3] rounded-2xl overflow-hidden bg-black/40 border border-pink-300/25 shadow-xl flex items-center justify-center group">
+                    <img id="memoryImg" src="1.jpg" alt="Kỉ niệm" 
+                        class="w-full h-full object-cover animate-photo transition-transform duration-500"
+                        onerror="handleImageError(this)">
+                    
+                    <!-- Lớp phủ tối nhẹ để chữ giữa ảnh luôn nổi bật -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/15 to-black/20 pointer-events-none"></div>
+
+                    <!-- MÔ TẢ GIỮA ẢNH -->
+                    <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+                        <span id="centerOverlayText" 
+                            class="photo-center-badge px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl text-white font-bold text-lg sm:text-2xl text-center tracking-wide">
+                            nhìn em dễ thương
+                        </span>
+                    </div>
+
+                    <!-- Nút chuyển ảnh trái/phải ngay trên khung ảnh -->
+                    <button onclick="prevPhoto()" aria-label="Ảnh trước"
+                        class="absolute left-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/45 hover:bg-pink-500/80 text-white flex items-center justify-center backdrop-blur-sm border border-white/20 transition active:scale-90">
+                        ❮
+                    </button>
+                    <button onclick="nextPhoto()" aria-label="Ảnh tiếp theo"
+                        class="absolute right-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/45 hover:bg-pink-500/80 text-white flex items-center justify-center backdrop-blur-sm border border-white/20 transition active:scale-90">
+                        ❯
+                    </button>
+                </div>
+
+                <!-- MÔ TẢ DƯỚI TẤM ẢNH -->
+                <div class="mt-4 w-full bg-pink-500/15 border border-pink-400/25 rounded-2xl p-3.5 text-center">
+                    <p id="bottomCaptionText" class="text-pink-100 font-semibold text-base sm:text-lg">
+                        Con cá nóc quạo của tụi mình nè
+                    </p>
+                </div>
+
+                <!-- Thanh chấm chọn nhanh từng ảnh -->
+                <div id="dotsContainer" class="flex items-center justify-center gap-2 mt-4"></div>
+
+                <!-- Nút điều hướng dưới cùng cho điện thoại -->
+                <div class="grid grid-cols-2 gap-3 w-full mt-4">
+                    <button onclick="prevPhoto()" 
+                        class="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-pink-100 font-semibold text-sm transition flex items-center justify-center gap-1.5">
+                        <span>←</span> Ảnh trước
+                    </button>
+                    <button onclick="nextPhoto()" 
+                        class="py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-1.5">
+                        Ảnh tiếp theo <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chế độ xem lưới toàn bộ 6 ảnh -->
+            <div id="gridPhotoView" class="hidden p-4 sm:p-5 overflow-y-auto grid grid-cols-2 gap-3 sm:gap-4">
+                <!-- Các thẻ ảnh sẽ được render bằng JS -->
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DỮ LIỆU 6 TẤM ẢNH KỈ NIỆM THEO ĐÚNG THỨ TỰ YÊU CẦU
+        // ==========================================
+        const memories = [
+            {
+                src: "1.jpg",
+                centerText: "nhìn em dễ thương",
+                bottomText: "Con cá nóc quạo của tụi mình nè"
+            },
+            {
+                src: "2.jpg",
+                centerText: "nhìn em đẹpppp",
+                bottomText: "Nhìn em anh đắm đuối"
+            },
+            {
+                src: "3.jpg",
+                centerText: "Cùng anh đi chơi xaa",
+                bottomText: "Đi Phước Hải nữa hămmm"
+            },
+            {
+                src: "6.jpg",
+                centerText: "chọp phô tô bút nì",
+                bottomText: "em xinh quóoo, còn anh đơ quóoooo"
+            },
+            {
+                src: "5.jpg",
+                centerText: "i ngủuuu",
+                bottomText: "Anh xin lũi nhma nó mắc cửi vcllll"
+            },
+            {
+                src: "8.jpg",
+                centerText: "Nắm tay emmm",
+                bottomText: "Đồng hành cùng anh thật lâu nhó"
+            }
+        ];
+
+        let currentIndex = 0;
+        let isGridView = false;
+
+        // Xử lý dự phòng nếu người dùng chưa tải file ảnh lên cùng thư mục
+        function handleImageError(imgElement) {
+            const fileName = imgElement.getAttribute('src');
+            const svgPlaceholder = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="600" height="500" viewBox="0 0 600 500">
+                    <defs>
+                        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#3b123e"/>
+                            <stop offset="100%" stop-color="#1a0920"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="600" height="500" fill="url(#bg)"/>
+                    <text x="50%" y="44%" dominant-baseline="middle" text-anchor="middle" fill="#ff85b3" font-family="sans-serif" font-size="24" font-weight="bold">
+                        💖 Ảnh kỉ niệm: ${fileName}
+                    </text>
+                    <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#f3d1e0" font-family="sans-serif" font-size="16">
+                        (Đặt file ${fileName} cùng thư mục index.html trên GitHub)
+                    </text>
+                </svg>
+            `;
+            imgElement.onerror = null;
+            imgElement.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgPlaceholder);
+        }
+
+        // ==========================================
+        // 2. LOGIC ĐIỀU KHIỂN MODAL & GALLERY
+        // ==========================================
+        const modal = document.getElementById('memoryModal');
+        const memoryImg = document.getElementById('memoryImg');
+        const centerOverlayText = document.getElementById('centerOverlayText');
+        const bottomCaptionText = document.getElementById('bottomCaptionText');
+        const photoCounter = document.getElementById('photoCounter');
+        const dotsContainer = document.getElementById('dotsContainer');
+        const singlePhotoView = document.getElementById('singlePhotoView');
+        const gridPhotoView = document.getElementById('gridPhotoView');
+        const viewModeBtn = document.getElementById('viewModeBtn');
+
+        function renderDots() {
+            dotsContainer.innerHTML = '';
+            memories.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.className = `h-2.5 rounded-full transition-all ${
+                    idx === currentIndex 
+                        ? 'w-7 bg-pink-400 shadow-sm shadow-pink-400' 
+                        : 'w-2.5 bg-white/30 hover:bg-white/60'
+                }`;
+                dot.setAttribute('aria-label', `Xem ảnh ${idx + 1}`);
+                dot.onclick = () => {
+                    currentIndex = idx;
+                    updatePhotoDisplay();
+                };
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updatePhotoDisplay() {
+            const item = memories[currentIndex];
+            
+            // Kích hoạt lại hiệu ứng animation mượt mà
+            memoryImg.classList.remove('animate-photo');
+            void memoryImg.offsetWidth; // trigger reflow
+            memoryImg.classList.add('animate-photo');
+
+            memoryImg.src = item.src;
+            centerOverlayText.textContent = item.centerText;
+            bottomCaptionText.textContent = item.bottomText;
+            photoCounter.textContent = `${currentIndex + 1}/${memories.length}`;
+            renderDots();
+        }
+
+        function renderGrid() {
+            gridPhotoView.innerHTML = '';
+            memories.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'bg-white/5 border border-pink-300/20 rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:border-pink-400 transition group';
+                card.onclick = () => {
+                    currentIndex = idx;
+                    isGridView = false;
+                    updateViewMode();
+                    updatePhotoDisplay();
+                };
+
+                card.innerHTML = `
+                    <div class="relative aspect-square overflow-hidden bg-black/40">
+                        <img src="${item.src}" alt="${item.centerText}" onerror="handleImageError(this)"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-black/25 flex items-center justify-center p-2">
+                            <span class="photo-center-badge px-2.5 py-1 rounded-xl text-white font-bold text-xs sm:text-sm text-center">
+                                ${item.centerText}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-2.5 text-center bg-pink-500/10 flex-1 flex items-center justify-center">
+                        <p class="text-pink-100 text-xs sm:text-sm font-medium line-clamp-2">${item.bottomText}</p>
+                    </div>
+                `;
+                gridPhotoView.appendChild(card);
+            });
+        }
+
+        function toggleGridView() {
+            isGridView = !isGridView;
+            updateViewMode();
+        }
+
+        function updateViewMode() {
+            if (isGridView) {
+                renderGrid();
+                singlePhotoView.classList.add('hidden');
+                gridPhotoView.classList.remove('hidden');
+                viewModeBtn.textContent = 'Xem từng ảnh';
+            } else {
+                gridPhotoView.classList.add('hidden');
+                singlePhotoView.classList.remove('hidden');
+                viewModeBtn.textContent = 'Xem tất cả';
+            }
+        }
+
+        function openMemories(event) {
+            if (event) spawnBurstHearts(event.clientX, event.clientY);
+            
+            // Tự động bật nhạc nhẹ nhàng nếu người dùng chưa bật
+            if (!isPlayingMusic && !userMutedMusic) {
+                startBirthdayMusic();
+            }
+
+            isGridView = false;
+            updateViewMode();
+            updatePhotoDisplay();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMemories() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function nextPhoto() {
+            currentIndex = (currentIndex + 1) % memories.length;
+            updatePhotoDisplay();
+        }
+
+        function prevPhoto() {
+            currentIndex = (currentIndex - 1 + memories.length) % memories.length;
+            updatePhotoDisplay();
+        }
+
+        // Hỗ trợ vuốt trái/phải trên điện thoại trong khung ảnh
+        let touchStartX = 0;
+        const photoWrapper = document.getElementById('photoWrapper');
+        photoWrapper.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        photoWrapper.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 40) {
+                if (diff > 0) nextPhoto();
+                else prevPhoto();
+            }
+        }, { passive: true });
+
+        // Hỗ trợ phím mũi tên và ESC trên máy tính
+        document.addEventListener('keydown', (e) => {
+            if (modal.classList.contains('hidden')) return;
+            if (e.key === 'ArrowRight') nextPhoto();
+            if (e.key === 'ArrowLeft') prevPhoto();
+            if (e.key === 'Escape') closeMemories();
+        });
+
+        // Đóng modal khi bấm ra vùng nền tối bên ngoài
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeMemories();
+        });
+
+        // ==========================================
+        // 3. HIỆU ỨNG TIM BAY KHI BẤM VÀO MÀN HÌNH / TRÁI TIM
+        // ==========================================
+        function spawnBurstHearts(x, y) {
+            const hearts = ['💖', '💕', '💗', '💓', '✨', '🌸'];
+            const originX = x || window.innerWidth / 2;
+            const originY = y || window.innerHeight / 3;
+
+            for (let i = 0; i < 10; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-mini-heart text-xl sm:text-2xl';
+                el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                const offsetX = (Math.random() - 0.5) * 140;
+                const offsetY = (Math.random() - 0.5) * 60;
+                el.style.left = `${originX + offsetX}px`;
+                el.style.top = `${originY + offsetY}px`;
+                el.style.animationDuration = `${1 + Math.random() * 0.8}s`;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1800);
+            }
+        }
+
+        // ==========================================
+        // 4. HIỆU ỨNG TUYẾT RƠI & HẠT LẤP LÁNH (CANVAS)
+        // ==========================================
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let snowflakes = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        class Snowflake {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                this.x = Math.random() * width;
+                this.y = initial ? Math.random() * height : -10;
+                this.radius = Math.random() * 3.2 + 1.2;
+                this.speedY = Math.random() * 1.3 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.6;
+                this.opacity = Math.random() * 0.65 + 0.25;
+                this.swing = Math.random() * Math.PI * 2;
+                this.swingSpeed = Math.random() * 0.02 + 0.01;
+                // Xen kẽ bông tuyết trắng và hạt ánh hồng lãng mạn
+                this.isPink = Math.random() > 0.72;
+            }
+            update() {
+                this.swing += this.swingSpeed;
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.swing) * 0.35;
+
+                if (this.y > height + 10) this.reset();
+                if (this.x > width + 10) this.x = -10;
+                if (this.x < -10) this.x = width + 10;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.isPink 
+                    ? `rgba(255, 165, 205, ${this.opacity})` 
+                    : `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.shadowBlur = 6;
+                ctx.shadowColor = this.isPink ? '#ff69b4' : '#ffffff';
+                ctx.fill();
+            }
+        }
+
+        function initSnow() {
+            resizeCanvas();
+            const count = Math.min(110, Math.floor((width * height) / 11000));
+            snowflakes = Array.from({ length: count }, () => new Snowflake());
+        }
+
+        function animateSnow() {
+            ctx.clearRect(0, 0, width, height);
+            snowflakes.forEach(flake => {
+                flake.update();
+                flake.draw();
+            });
+            requestAnimationFrame(animateSnow);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+        });
+
+        window.onload = function() {
+            initSnow();
+            animateSnow();
+        };
+
+        // ==========================================
+        // 5. NHẠC HỘP NHẠC CHÚC MỪNG SINH NHẬT (WEB AUDIO API)
+        // ==========================================
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let userMutedMusic = false;
+        let melodyTimer = null;
+
+        // Giai điệu Happy Birthday To You
+        const melody = [
+            { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.15 }, { f: 293.66, d: 0.5 }, { f: 261.63, d: 0.5 }, { f: 349.23, d: 0.5 }, { f: 329.63, d: 1.0 },
+            { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.15 }, { f: 293.66, d: 0.5 }, { f: 261.63, d: 0.5 }, { f: 392.00, d: 0.5 }, { f: 349.23, d: 1.0 },
+            { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.15 }, { f: 523.25, d: 0.5 }, { f: 440.00, d: 0.5 }, { f: 349.23, d: 0.5 }, { f: 329.63, d: 0.5 }, { f: 293.66, d: 1.0 },
+            { f: 466.16, d: 0.35 }, { f: 466.16, d: 0.15 }, { f: 440.00, d: 0.5 }, { f: 349.23, d: 0.5 }, { f: 392.00, d: 0.5 }, { f: 349.23, d: 1.1 }
+        ];
+
+        function playNote(freq, duration) {
+            if (!audioCtx || !isPlayingMusic) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function startBirthdayMusic() {
+            if (isPlayingMusic) return;
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            isPlayingMusic = true;
+            updateMusicUI();
+
+            let noteIdx = 0;
+            function step() {
+                if (!isPlayingMusic) return;
+                const note = melody[noteIdx];
+                playNote(note.f, note.d * 0.95);
+                noteIdx = (noteIdx + 1) % melody.length;
+                const pause = noteIdx === 0 ? 1200 : note.d * 650;
+                melodyTimer = setTimeout(step, pause);
+            }
+            step();
+        }
+
+        function stopBirthdayMusic() {
+            isPlayingMusic = false;
+            clearTimeout(melodyTimer);
+            updateMusicUI();
+        }
+
+        function toggleMusic() {
+            if (isPlayingMusic) {
+                userMutedMusic = true;
+                stopBirthdayMusic();
+            } else {
+                userMutedMusic = false;
+                startBirthdayMusic();
+            }
+        }
+
+        function updateMusicUI() {
+            const icon = document.getElementById('musicIcon');
+            const text = document.getElementById('musicText');
+            if (isPlayingMusic) {
+                icon.textContent = '🎶';
+                text.textContent = 'Đang phát';
+            } else {
+                icon.textContent = '🎵';
+                text.textContent = 'Bật nhạc';
+            }
+        }
+    </script>
+</body>
+</html>
